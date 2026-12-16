@@ -1,0 +1,12 @@
+﻿   namespace oop_session04
+{
+    internal class Program
+    {
+        static void Main(string[] args)
+        {
+            object obj = new object();
+            Console.WriteLine(obj.GetType().Name);
+
+        }
+    }
+}
