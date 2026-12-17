@@ -4,7 +4,8 @@ using System.Text;
 
 namespace oop_session04
 {
-    internal interface Interface1
+    public interface ITrackable
     {
+       public string GetTrackingStatus();
     }
 }
