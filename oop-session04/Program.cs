@@ -26,102 +26,58 @@
             //c) Can a class inherit from multiple abstract classes? Can it implement multiple interfaces?
             //no just one abstruct class because it doesnot support multiple iheritance , yes a class can imple.. multiple interfaces
             #endregion
-            #region ques3
-            // 1. Create Driver
-            Driver driver = new Driver(
-                1, 01012345678, "Ahmed Mohamed"
-            );
+            #region question3
+            //            8 Main() Checklist
+            //☐ a.Create one StandardShipment. >>
+            //☐ b.Create one ExpressShipment.>>
+            //☐ c.Create one InternationalShipment.>>
 
-            // 2. Create DeliveryCenter
-            DeliveryCenter center = new DeliveryCenter("Cairo Center");
+            //☐ d.Add all shipments to the DeliveryCenter.>>
+            //☐ e.Print all shipment details.>>
+            //☐ f.Print the tracking status of every shipment.>>
+            //☐ g.Print the insurance cost of every shipment.>>
 
-            // 3. Assign Driver
-            center.driver = driver;
+            //☐ h.Store the shipment objects in an ITrackable[] array and print their tracking statuses.
+            //☐ i.Store the shipment objects in an IInsurable[] array and print their insurance values.
 
-            // 4. Create DeliveryAddress
-            DeliveryAddress address1 =
-                new DeliveryAddress("Cairo", "Street 1", 155 );
+            StandardShipment standardShip = new StandardShipment("laptop", "SH001", 3, 80,
+                new DeliveryAddress("cairo", "tahrir street", 157));
+            ExpressShipment expressShip = new ExpressShipment("SH002", "Mopile phone", 2, 60, new DeliveryAddress("alex", "montazah", 2), 35);
 
-            DeliveryAddress address2 =
-                new DeliveryAddress("Cairo", "Street 2", 22);
-
-            DeliveryAddress address3 =
-                 new DeliveryAddress("Cairo", "Street 3", 3);
-
-            // 5. Create StandardShipment
-            StandardShipment standard = new StandardShipment(
-                "SH001",
-                "Laptop",
-                3,
-                80,
-                address1
-            );
-
-            // 6. Create ExpressShipment
-            ExpressShipment express = new ExpressShipment(
-                "SH002",
-                "Mobile Phone",
-                2,
-                60,
-                address2,
-                30
-            );
-
-            // 7. Create InternationalShipment
-            InternationalShipment international =
-                new InternationalShipment(
-                    "SH003",
-                    "Television",
-                    8,
-                    120,
-                    address3,
-                    "Germany",
-                    100
-                );
-
-            // 8. Add Shipments
-            center.AddShipment(standard);
-            center.AddShipment(express);
-            center.AddShipment(international);
-
-            // 9. Print All Shipments
-            Console.WriteLine("==========================================");
-            Console.WriteLine("Delivery Center");
-            Console.WriteLine("==========================================");
-
-            Console.WriteLine("Driver: " + center.driver.FullName);
-
-            center.PrintAllShipments();
-
-            // 10. Print Tracking Statuses
-            Console.WriteLine("\n==========================================");
-            Console.WriteLine("Tracking Status");
-            Console.WriteLine("==========================================");
-
-            center.PrintTrackingStatuses();
-
-            // 11. Delivery Report
-            DeliveryReport report = new DeliveryReport();
-
-            Console.WriteLine("\n==========================================");
-            Console.WriteLine("Insurance");
-            Console.WriteLine("==========================================");
-
-            report.PrintInsurance(standard);
-            report.PrintInsurance(express);
-            report.PrintInsurance(international);
-
-            // 12. ITrackable Array
-            Console.WriteLine("\n==========================================");
-            Console.WriteLine("ITrackable Array");
-            Console.WriteLine("==========================================");
-
-            ITrackable[] trackables =
+            InternationalShipment interShip = new InternationalShipment("SH003", "television", 8, 120, new DeliveryAddress("munich", "maxvorstadt", 22), "Germany", 100);
+            DeliveryCenter deliveryCenter = new DeliveryCenter("Delivery Center");
+           
+            deliveryCenter.AddShipment(standardShip);
+            deliveryCenter.AddShipment(expressShip);
+            deliveryCenter.AddShipment(interShip);
+            deliveryCenter.PrintAllShipments();
+            deliveryCenter.PrintcalculateInsurance();
+            deliveryCenter.PrintTrackingStatuses();
+            IInsurable [] i =
             {
-            standard,
-            express,
-            international
-        };
+                standardShip,
+                expressShip,
+            interShip
+
+            };
+            foreach(IInsurable I in i)
+            {
+                Console.WriteLine(  I.CalculateInsurance());
+                Console.WriteLine();
+            }
+            ITrackable[] t =
+           {
+                standardShip,
+                expressShip,
+            interShip
+
+            };
+            foreach (ITrackable T in t)
+            {
+                Console.WriteLine(T.GetTrackingStatus());
+                Console.WriteLine();
+            }
+
             #endregion
 
         }

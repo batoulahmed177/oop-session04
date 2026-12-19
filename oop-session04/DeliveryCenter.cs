@@ -31,10 +31,11 @@ namespace oop_session04
             set
             {
                 if (index >= 0 && index < shipments.Length)
+                {
 
                     shipments[index] = value;
 
-
+                }
 
 
             }
@@ -59,8 +60,11 @@ namespace oop_session04
         {
             for (int i = 0; i < shipments.Length; i++)
             {
-                if (shipments[i].trackingCode == null)
+                if (shipments[i].trackingCode != null)
                 {
+                    continue;
+                }
+                else { 
                     
                         shipments[i] = shipment;
                         return true;
@@ -89,9 +93,6 @@ namespace oop_session04
 
 
         }
-        //Modify PrintAllShipments() to loop through the array and simply call shipment.PrintShipment(); — no manual
-        //type-checking.That single call resolving to a different method per object is dynamic binding.
-
         public void PrintAllShipments()
         {
             foreach (Shipment shipment in shipments)
@@ -109,11 +110,21 @@ namespace oop_session04
             {
                 if (t != null)
                 {
-                   ;
+                   
                     Console.WriteLine(t.GetTrackingStatus());
                 }
             }
 
+        }
+        public void PrintcalculateInsurance()
+        {
+            foreach ( IInsurable i in shipments) {
+                if (i != null)
+                {
+
+                    Console.WriteLine(i.CalculateInsurance());
+                }
+            }
         }
     }
 }
